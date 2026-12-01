@@ -10,8 +10,12 @@
  * - لا نلمس طلبات REST/RPC إطلاقاً (البيانات الحية لها كاش خاص بالتطبيق).
  * - VERSION تُختم تلقائياً بتاريخ البناء عند التغليف (tools/package-upload.sh)
  *   فتُحذف أصول النسخ القديمة وأي صورة مخزّنة سابقاً بعد كل نشر.
+ * - (1 ك1 2026، بلاغ فؤاد «بتضل عالسبلاش») الغلاف المحفوظ بينحفظ بس مع ملفات JS/CSS تبعو،
+ *   فإذا انخدم من الكاش على نت عالق بيشتغل التطبيق كامل بدل ما يستنى ملفات ما بتوصل.
+ *   وإذا السيرفر رجّع 5xx (متل «usage exceeded» تبع Netlify) ومعنا غلاف: منخدم الغلاف،
+ *   لأن البيانات جاية من Supabase مباشرة والمتجر بيشتغل بلا الاستضافة.
  */
-const VERSION = "v5-202611301703";
+const VERSION = "v5-202612012324";
 const SHELL_CACHE = "mystore-shell-" + VERSION;
 const ASSET_CACHE = "mystore-assets-" + VERSION;
 const IMG_CACHE = "mystore-img-" + VERSION;
@@ -21,15 +25,71 @@ const SHELL_KEY = "/__spa_shell__";
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(SHELL_CACHE).then(function (cache) {
-      return fetch("/")
-        .then(function (res) {
-          if (res && res.ok && isHtml(res)) return cache.put(SHELL_KEY, res);
-        })
-        .catch(function () {});
-    })
+    fetch("/")
+      .then(function (res) {
+        // مهلة قبل جلب الأصول: الصفحة المفتوحة عم تجيبهن هلق، فبعدها بيجو من كاش المتصفح بلا تحميل تاني
+        if (res && res.ok && isHtml(res)) return cacheShellWithAssets(res, 10000);
+      })
+      .catch(function () {})
   );
 });
+
+/** ملفات البناء اللي بيطلبها الغلاف (assets/ بأسماء hash) */
+function shellAssets(html) {
+  const out = [];
+  const re = /(?:src|href)="(\/assets\/[^"]+)"/g;
+  let m;
+  while ((m = re.exec(html))) if (out.indexOf(m[1]) === -1) out.push(m[1]);
+  return out;
+}
+
+/**
+ * حفظ الغلاف مع أصولو، أو ولا شي: غلاف بلا ملفاتو بيعلّق الزبون عالسبلاش.
+ * waitMs: مهلة قبل فحص الناقص (بالتنقل العادي الصفحة بتجيب الملفات بنفسها وبتنخزّن).
+ */
+function cacheShellWithAssets(res, waitMs) {
+  return res
+    .text()
+    .then(function (html) {
+      const urls = shellAssets(html);
+      if (!urls.length) return;
+      return new Promise(function (r) {
+        setTimeout(r, waitMs || 0);
+      })
+        .then(function () {
+          return caches.open(ASSET_CACHE);
+        })
+        .then(function (cache) {
+          return Promise.all(
+            urls.map(function (u) {
+              return cache.match(u).then(function (hit) {
+                if (hit) return true;
+                return fetch(u)
+                  .then(function (r) {
+                    if (!r || !r.ok || isHtml(r)) return false;
+                    return cache.put(u, r).then(function () {
+                      return true;
+                    });
+                  })
+                  .catch(function () {
+                    return false;
+                  });
+              });
+            })
+          );
+        })
+        .then(function (oks) {
+          if (oks.indexOf(false) !== -1) return; // ناقص ملف ← منخلّي الغلاف القديم (أو ولا غلاف)
+          return caches.open(SHELL_CACHE).then(function (cache) {
+            return cache.put(
+              SHELL_KEY,
+              new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=UTF-8" } })
+            );
+          });
+        });
+    })
+    .catch(function () {});
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -116,8 +176,10 @@ function cacheFirstImage(request) {
  * - انتهاء المهلة بلا غلاف محفوظ: نكمل انتظار الشبكة (لا صفحة خطأ للمتصفح).
  * - فشل الشبكة فعلياً بلا غلاف: عندها فقط Response.error (أوفلاين).
  * - صفحة تطلب ?fresh=… (استرداد بعد نشر جديد): شبكة فقط بلا غلاف قديم.
+ * - السيرفر رجّع 5xx ومعنا غلاف: الغلاف (البيانات من Supabase، فالمتجر بيشتغل).
+ * - bg(p): شغل الخلفية (حفظ الغلاف مع أصولو) لحتى يضل الـ SW صاحي لحد ما يخلص.
  */
-function networkFirstNav(request) {
+function networkFirstNav(request, bg) {
   const fresh = new URL(request.url).searchParams.has("fresh");
   return new Promise(function (resolve) {
     let done = false;
@@ -149,17 +211,21 @@ function networkFirstNav(request) {
     fetch(request)
       .then(function (res) {
         if (timer) clearTimeout(timer);
-        // نحدّث الغلاف حتى لو سبقنا بالمهلة (نسخة أحدث للزيارة القادمة)
+        // نحدّث الغلاف حتى لو سبقنا بالمهلة (نسخة أحدث للزيارة القادمة) — بس مع ملفاتو
         if (res && res.ok && isHtml(res)) {
-          const copy = res.clone();
-          caches.open(SHELL_CACHE).then(function (cache) {
-            cache.put(SHELL_KEY, copy).catch(function () {});
+          bg(cacheShellWithAssets(res.clone(), 15000));
+        } else bg(Promise.resolve());
+        if (res && res.status >= 500 && !fresh) {
+          shell().then(function (hit) {
+            finish(hit ? hit.clone() : res);
           });
+          return;
         }
         finish(res);
       })
       .catch(function () {
         if (timer) clearTimeout(timer);
+        bg(Promise.resolve());
         if (fresh) {
           finish(Response.error());
           return;
@@ -187,7 +253,17 @@ self.addEventListener("fetch", (event) => {
       url.pathname.indexOf("/admin") !== 0 &&
       url.pathname.indexOf(".") === -1
     ) {
-      event.respondWith(networkFirstNav(req));
+      let release;
+      const alive = new Promise(function (r) {
+        release = r;
+        setTimeout(r, 90000); // سقف أمان
+      });
+      event.waitUntil(alive);
+      event.respondWith(
+        networkFirstNav(req, function (p) {
+          p.then(release, release);
+        })
+      );
     }
     return;
   }

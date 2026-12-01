@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <!-- GitHub Pages ما بيبعت رؤوس: نفس سياسة _headers تبع Netlify (بلا frame-ancestors لأنو ما بيشتغل بـ meta) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://kkgeoydzjukohkooxddd.supabase.co; img-src 'self' data: https:; font-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7yQL8sO72uhXekdhhJUCR2wgBHGpJRDh1/iQyhlmaKI='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://kkgeoydzjukohkooxddd.supabase.co; img-src 'self' data: https:; font-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#059669" />
     <meta name="description" content="متجري — اطلب مقاضيك أونلاين في اللاذقية وتوصلك لباب البيت، والتوصيل مجاني. أسعار واضحة وعروض يومية." />
@@ -41,7 +41,10 @@
     <style>
       #splash {
         position: fixed;
-        inset: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
         z-index: 999;
         display: flex;
         flex-direction: column;
@@ -87,16 +90,157 @@
           opacity: 1;
         }
       }
+      #boot-msg {
+        max-width: 290px;
+        padding: 0 16px;
+        text-align: center;
+        color: #fff;
+        font: 600 15px/1.7 "Cairo", system-ui, sans-serif;
+      }
+      #boot-msg p {
+        margin: 0;
+      }
+      #boot-msg small {
+        display: block;
+        margin-top: 2px;
+        font-size: 13px;
+        font-weight: 400;
+        opacity: 0.9;
+      }
+      #boot-msg button {
+        margin-top: 14px;
+        border: 0;
+        border-radius: 999px;
+        padding: 11px 28px;
+        background: #fff;
+        color: #065f46;
+        font: 800 15px "Cairo", system-ui, sans-serif;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
     </style>
+    <!-- حارس الإقلاع: رسالة وزر بدل ما تضل الصفحة عالسبلاش (بصمتو بـ CSP تبع _headers) -->
+    <script id="boot-guard">(function () {
+        /* حارس الإقلاع (1 ك1 2026، بلاغ فؤاد: الصفحة بتضل عالسبلاش على نت بطيء).
+           1) حشوات الأجهزة القديمة هون بدل /polyfill.js (كان طلب شبكة بيوقّف الصفحة كلها إذا علق).
+           2) إذا التطبيق ما اشتغل: بعد 10 ث سطر «النت بطيء»، وبعد 25 ث أو إذا فشل ملف التطبيق
+              زر «جرّب مرة تانية» (بيمسح النسخة المحفوظة وبيحمّل من الشبكة). فشل الملف أول مرة = إعادة تلقائية وحدة.
+           ⚠ أي تعديل هون بيغيّر بصمة CSP بـ public/_headers: node tools/csp-hash.cjs --write */
+        var W = window;
+        if (typeof W.globalThis === "undefined") W.globalThis = W;
+        if (typeof Promise !== "undefined" && !Promise.allSettled) {
+          Promise.allSettled = function (ps) {
+            return Promise.all(
+              Array.prototype.map.call(ps, function (p) {
+                return Promise.resolve(p).then(
+                  function (v) { return { status: "fulfilled", value: v }; },
+                  function (r) { return { status: "rejected", reason: r }; }
+                );
+              })
+            );
+          };
+        }
+        var t0 = Date.now(), seen = false, state = "", FLAG = "mystore_reloaded";
+        function up() {
+          var sp = document.getElementById("splash"), r = document.getElementById("root");
+          if (sp) seen = true;
+          return (seen && !sp) || !!(r && r.firstChild);
+        }
+        function retry() {
+          function go() {
+            try {
+              var u = new URL(location.href);
+              u.searchParams.set("fresh", String(Date.now()));
+              location.replace(u.toString());
+            } catch (e) {
+              location.reload();
+            }
+          }
+          try {
+            if (W.caches) {
+              caches.keys().then(function (ks) {
+                return Promise.all(ks.filter(function (k) { return k.indexOf("mystore-shell-") === 0; }).map(function (k) { return caches.delete(k); }));
+              }).then(go, go);
+              return;
+            }
+          } catch (e) {}
+          go();
+        }
+        /* ملف CSS عالق بيمنع المتصفح يرسم أي شي (وبيوقّف تشغيل JS كمان):
+           منحوّلو لملف ما بيحجب (media=print وبعد ما يوصل all)، فالسبلاش والرسالة بيبينو */
+        function unblockCss() {
+          var ls = document.querySelectorAll('link[rel="stylesheet"]');
+          for (var i = 0; i < ls.length; i++) {
+            var l = ls[i];
+            if (l.sheet || l.getAttribute("data-nb")) continue;
+            var n = l.cloneNode();
+            n.setAttribute("data-nb", "1");
+            n.media = "print";
+            n.onload = function () { this.media = "all"; };
+            l.parentNode.replaceChild(n, l);
+          }
+        }
+        function show(kind) {
+          if (up() || state === "fail" || (kind === "slow" && state)) return;
+          var sp = document.getElementById("splash");
+          if (!sp) return;
+          unblockCss();
+          var m = document.getElementById("boot-msg");
+          if (!m) {
+            m = document.createElement("div");
+            m.id = "boot-msg";
+            m.setAttribute("role", "status");
+            sp.appendChild(m);
+          }
+          if (kind === "slow") {
+            state = "slow";
+            m.innerHTML = "<p>النت بطيء شوي… لحظات وبيفتح المتجر</p>";
+            return;
+          }
+          state = "fail";
+          m.innerHTML =
+            (kind === "err"
+              ? "<p>ما قدرنا نحمّل المتجر</p><small>تأكد من النت وجرّب مرة تانية</small>"
+              : "<p>المتجر عم ياخد وقت أكتر من العادي</p><small>إذا ضل هيك، تأكد من النت أو جرّب شبكة تانية</small>") +
+            '<button type="button" id="boot-retry">جرّب مرة تانية</button>';
+          document.getElementById("boot-retry").onclick = retry;
+        }
+        W.addEventListener(
+          "error",
+          function (e) {
+            var t = e && e.target;
+            if (!t || t.tagName !== "SCRIPT" || !/\/assets\//.test(t.src || "") || up()) return;
+            var auto = false;
+            try {
+              if (!sessionStorage.getItem(FLAG)) {
+                sessionStorage.setItem(FLAG, "1");
+                auto = true;
+              }
+            } catch (x) {}
+            if (auto) retry();
+            else show("err");
+          },
+          true
+        );
+        var iv = setInterval(function () {
+          if (up()) {
+            clearInterval(iv);
+            return;
+          }
+          var s = Date.now() - t0;
+          if (s >= 25000) {
+            show("late");
+            clearInterval(iv);
+          } else if (s >= 10000) show("slow");
+        }, 1000);
+      })();</script>
     <script type="module" crossorigin src="/assets/index-LjBfhRo5.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-bj0C10-J.css">
   </head>
   <body>
     <div id="splash">
-      <img src="/logo-192.png" alt="متجري" />
+      <img src="data:image/png;base64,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" alt="متجري" width="92" height="92" />
       <div class="dots"><span></span><span></span><span></span></div>
     </div>
     <div id="root"></div>
-    <script src="/polyfill.js"></script>
   </body>
 </html>
