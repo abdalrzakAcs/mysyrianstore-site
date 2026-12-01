@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mysyrianstore.app",
+      "sha256_cert_fingerprints": [
+        "1D:23:59:F9:A7:CA:EE:EC:01:6E:38:B0:18:99:D8:77:AC:6A:25:5C:2B:60:19:3E:7B:08:F9:0F:59:39:63:05"
+      ]
+    }
+  }
+]

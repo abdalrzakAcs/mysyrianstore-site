@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>متجري | حمّل التطبيق — MySyrianStore</title>
+<meta name="description" content="حمّل تطبيق متجري للتسوق الأونلاين في اللاذقية — لأندرويد وآيفون. التوصيل مجاني لباب البيت." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="متجري — MySyrianStore" />
+<meta property="og:locale" content="ar_SY" />
+<meta property="og:url" content="https://www.mysyrianstore.com/download/" />
+<meta property="og:title" content="متجري — حمّل التطبيق" />
+<meta property="og:description" content="تسوّق من متجرك المفضّل واطلب لباب بيتك، والتوصيل مجاني. لأندرويد وآيفون." />
+<meta property="og:image" content="https://www.mysyrianstore.com/og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="متجري — بقالتك حتى باب البيت في اللاذقية" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="متجري — حمّل التطبيق" />
+<meta name="twitter:description" content="تسوّق من متجرك المفضّل واطلب لباب بيتك، والتوصيل مجاني. لأندرويد وآيفون." />
+<meta name="twitter:image" content="https://www.mysyrianstore.com/og-image.jpg" />
+<link rel="icon" href="/logo-192.png" />
+<link rel="apple-touch-icon" href="/logo-192.png" />
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:swap;src:url('/fonts/cairo-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:swap;src:url('/fonts/cairo-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+</style>
+<style>
+  :root{
+    --g:#16a34a; --g2:#15803d; --g-bright:#22c55e; --g-soft:#e9fbf1; --g-soft2:#d6f5e3;
+    --ink:#0f1b2d; --ink2:#3f4a5a; --mute:#6b7787; --line:#e6ebf0;
+    --bg:#f6f9f7; --card:#ffffff;
+    --wa:#25d366; --fb:#1877f2;
+    --radius:20px; --shadow:0 1px 2px rgba(15,27,45,.05), 0 18px 40px rgba(15,27,45,.08);
+    --shadow-sm:0 1px 2px rgba(15,27,45,.05), 0 8px 22px rgba(15,27,45,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--ink);
+    line-height:1.7; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;
+    font-weight:800;font-size:16px;border:none;border-radius:14px;padding:14px 22px;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-primary{background:var(--g);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.28)}
+  .btn-primary:hover{background:var(--g2)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#1c2b42}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--g);color:var(--g)}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--g-soft);color:var(--g2);
+    font-weight:800;font-size:13px;padding:6px 13px;border-radius:999px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,249,247,.85);
+    backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+  .brand img{width:38px;height:38px;border-radius:11px;object-fit:cover}
+  .brand small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:-4px}
+  .nav-dl{font-size:14px;padding:10px 18px}
+  @media(max-width:560px){.nav-dl{padding:9px 14px;font-size:13px}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:56px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.22;font-weight:900;letter-spacing:-.5px}
+  .hero h1 .hl{color:var(--g)}
+  .hero p.lead{font-size:18px;color:var(--ink2);margin:16px 0 26px;max-width:46ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-actions .btn{font-size:16px;padding:15px 24px}
+
+  /* app-store style badges */
+  .badges{display:flex;flex-wrap:wrap;gap:12px}
+  .store-badge{display:inline-flex;align-items:center;gap:12px;background:#0f1b2d;color:#fff;
+    border-radius:14px;padding:11px 20px;min-width:190px;transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 6px 18px rgba(15,27,45,.18)}
+  .store-badge:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,27,45,.24)}
+  .store-badge svg{width:28px;height:28px;flex:0 0 auto}
+  .store-badge .t{display:flex;flex-direction:column;line-height:1.15;text-align:right}
+  .store-badge .t small{font-size:11.5px;opacity:.82;font-weight:600}
+  .store-badge .t strong{font-size:18px;font-weight:800;letter-spacing:.2px}
+  .store-badge.android{background:var(--g)}
+  .store-badge.android:hover{background:var(--g2)}
+  .store-badge.soon{background:#eef1f5;color:#6b7787;box-shadow:none;cursor:default}
+  .store-badge.soon:hover{transform:none;box-shadow:none}
+  .store-badge.soon .t small{opacity:.9}
+  .btn[aria-disabled="true"]{opacity:.65;cursor:default;pointer-events:none}
+  @media(max-width:900px){.badges{justify-content:center}}
+  @media(max-width:400px){.store-badge{min-width:0;flex:1 1 100%;justify-content:center}}
+  /* ملاحظة "احذف النسخة القديمة أولاً" — صندوق واضح */
+  .reinstall{margin-top:14px;display:flex;gap:10px;align-items:flex-start;text-align:right;
+    background:#fff7e6;border:1.5px solid #f5c26b;color:#7a4a00;border-radius:14px;
+    padding:12px 14px;font-size:14px;font-weight:800;line-height:1.6;max-width:520px}
+  .reinstall .ri{flex:0 0 auto;font-size:18px;line-height:1.4}
+  .reinstall small{display:block;font-weight:700;color:#8a5a12;font-size:12.5px;margin-top:2px}
+  @media(max-width:900px){.reinstall{margin-inline:auto}}
+  .dl-card .reinstall{margin:0 0 16px;max-width:none}
+  .ios-note{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--mute)}
+  .ios-note a{color:var(--g2);font-weight:800;text-decoration:underline}
+  .store-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .store-badges .sb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:8px 13px;font-size:12.5px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow-sm)}
+  .store-badges .sb b{color:var(--ink)}
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+  .blob{position:absolute;inset:0;margin:auto;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, var(--g-soft2), transparent 70%);filter:blur(6px);z-index:0}
+
+  /* ---------- phone mockup ---------- */
+  .phone{position:relative;width:250px;aspect-ratio:1080/2340;background:#0f1b2d;border-radius:38px;
+    padding:9px;box-shadow:0 30px 60px rgba(15,27,45,.28), inset 0 0 0 2px #26344a;z-index:1}
+  .phone .scr{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff;position:relative}
+  .phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .phone .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:22px;
+    background:#0f1b2d;border-bottom-left-radius:14px;border-bottom-right-radius:14px;z-index:3}
+  .hero-visual .phone{width:270px;transform:rotate(-3deg)}
+  .hero-visual .phone.behind{position:absolute;width:220px;transform:rotate(7deg) translateX(-90px) scale(.9);
+    opacity:.9;z-index:0;filter:saturate(.95)}
+
+  /* ---------- section ---------- */
+  section.block{padding:56px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:32px;font-weight:900;letter-spacing:-.4px}
+  .sec-head p{color:var(--ink2);font-size:16.5px;margin-top:10px}
+
+  /* why the app */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .why{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;
+    box-shadow:0 2px 8px rgba(15,27,45,.06);display:flex;flex-direction:column;gap:10px}
+  .why .wi{width:40px;height:40px;border-radius:10px;background:var(--g-soft);color:var(--g2);
+    display:flex;align-items:center;justify-content:center}
+  .why .wi svg{width:20px;height:20px}
+  .why b{font-size:15.5px;font-weight:800;line-height:1.35}
+  .why span{font-size:13px;color:var(--mute);font-weight:600;line-height:1.5}
+  .why-note{text-align:center;margin-top:18px;font-size:14px;font-weight:700;color:var(--ink2)}
+  @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.why-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+
+  /* screenshots row */
+  .shots{display:flex;gap:26px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+  .shots .phone{width:236px}
+  .shots .phone.mid{width:256px}
+  .shot-cap{text-align:center;font-weight:800;font-size:14px;color:var(--ink2);margin-top:14px}
+  .shot-item{display:flex;flex-direction:column;align-items:center}
+
+  /* download cards */
+  .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dl-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .dl-card .ic{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .dl-card h3{font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .dl-card .plat{font-size:13px;color:var(--mute);font-weight:700;margin-top:2px;margin-bottom:16px}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:11px;margin:4px 0 20px}
+  .steps li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink2);font-weight:600}
+  .steps li .n{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--g-soft);color:var(--g2);
+    font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .dl-card .btn{margin-top:auto;width:100%}
+  .badge-soon{font-size:11px;font-weight:800;background:#fff4e5;color:#b45309;padding:3px 10px;border-radius:999px}
+  .note{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:center;font-weight:600}
+
+  /* social */
+  .socials{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .soc{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:16px 22px;min-width:210px;box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, box-shadow .15s ease}
+  .soc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .soc .si{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .soc b{font-size:15px;font-weight:800;display:block}
+  .soc span.sub{font-size:12.5px;color:var(--mute);font-weight:700}
+  .ig{background:linear-gradient(45deg,#f09433,#e6683c 30%,#dc2743 55%,#cc2366 75%,#bc1888)}
+  .fbb{background:var(--fb)} .wab{background:var(--wa)}
+
+  /* cta strip */
+  .cta{background:var(--g);color:#fff;border-radius:28px;padding:44px 30px;text-align:center;
+    box-shadow:0 24px 50px rgba(22,163,74,.3);position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;top:-60px;left:-40px;width:220px;height:220px;border-radius:50%;
+    background:rgba(255,255,255,.09)}
+  .cta h2{font-size:30px;font-weight:900;position:relative}
+  .cta p{opacity:.92;margin:10px 0 22px;font-size:16.5px;position:relative}
+  .cta .btn{position:relative;background:#fff;color:var(--g2)}
+  .cta .btn:hover{background:#f0fff6}
+
+  footer{padding:36px 0;text-align:center;color:var(--mute);font-size:13.5px;border-top:1px solid var(--line);margin-top:20px}
+  footer .fbrand{font-weight:900;color:var(--ink);font-size:16px;margin-bottom:6px}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero p.lead{margin-inline:auto}
+    .hero-actions,.store-badges{justify-content:center}
+    .hero-visual{min-height:auto;margin-top:20px}
+    .dl-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  }
+  @media(max-width:560px){
+    .hero h1{font-size:32px}
+    .hero p.lead{font-size:16px}
+    .sec-head h2{font-size:25px}
+    .shots{gap:16px}
+    .shots .phone,.shots .phone.mid{width:70vw;max-width:250px}
+    .hero-visual .phone.behind{display:none}
+    .hero-visual .phone{transform:none;width:64vw;max-width:250px}
+    section.block{padding:40px 0}
+    .cta{padding:32px 20px;border-radius:22px}
+    .cta h2{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img src="/logo-192.png" alt="متجري" width="38" height="38" />
+      <span>متجري<small>MySyrianStore</small></span>
+    </a>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-ghost nav-dl" href="/">🛒 اطلب أونلاين</a>
+      <a class="btn btn-primary nav-dl" href="#download">حمّل التطبيق</a>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill">🛒 تسوّق أونلاين • توصيل مجاني لباب البيت</span>
+      <h1>متجرك المفضّل<br><span class="hl">صار بجيبتك</span></h1>
+      <p class="lead">اطلب كل حاجيات البيت من متجري بضغطة زر — أسعار واضحة، توصيل مجاني لباب البيت، وتطبيق خفيف يشتغل على أي جهاز. وفّر مصروفك واكسب وقتك.</p>
+      <div class="badges">
+        <a class="store-badge android" href="assets/MyStore.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.86 3.23a11.5 11.5 0 0 0-9.76 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          <span class="t"><small>تحميل مباشر — نسخة 1.5.21</small><strong>Android</strong></span>
+        </a>
+      </div>
+      <div class="reinstall" role="note">
+        <span class="ri">⚠️</span>
+        <span>عندك التطبيق من قبل؟ ثبّت الجديدة فوقه مباشرة — حسابك وسلتك بيضلّوا
+          <small>(إذا ظهر «لم يتم تثبيت التطبيق»: احذف القديمة وثبّت من جديد، وسجّل دخولك برقمك)</small></span>
+      </div>
+      <p class="ios-note">مستخدمو iPhone: التطبيق متوفر على <a href="https://apps.apple.com/app/id6762464365" rel="noopener">App Store</a> — أو اطلبوا من <a href="https://www.mysyrianstore.com">الموقع</a> مباشرة دون تثبيت.</p>
+      <div class="store-badges">
+        <div class="sb">⚡ <span>خفيف وسريع<br><b>حتى عالأجهزة القديمة</b></span></div>
+        <div class="sb">🔒 <span>آمن<br><b>بياناتك محميّة</b></span></div>
+        <div class="sb">🆓 <span>مجاناً<br><b>بدون أي اشتراك</b></span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="blob"></div>
+      <div class="phone behind">
+        <div class="scr"><span class="notch"></span><img src="assets/app-products.jpg" alt="منتجات متجري" width="540" height="1200" /></div>
+      </div>
+      <div class="phone">
+        <div class="scr"><span class="notch"></span><img src="assets/app-home.jpg" alt="الشاشة الرئيسية لتطبيق متجري" width="540" height="1200" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THE APP -->
+<section class="block" id="why" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>لماذا التطبيق أفضل؟</h2>
+      <p>يمكنك متابعة الطلب من الموقع كالمعتاد — وفي التطبيق:</p>
+    </div>
+    <div class="why-grid">
+      <div class="why">
+        <span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <b>حفظ بياناتك وعنوانك</b>
+        <span>لا حاجة لإدخال معلوماتك كل مرة</span>
+      </div>
+      <div class="why">
+        <span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+        <b>حفظ طلباتك السابقة</b>
+        <span>إعادة الطلب بضغطة واحدة</span>
+      </div>
+      <div class="why">
+        <span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z"/><line x1="13" y1="5" x2="13" y2="19" stroke-dasharray="2 3"/></svg></span>
+        <b>كوبونات وعروض خاصة بالتطبيق</b>
+        <span>أكواد الخصم تُفعَّل في التطبيق فقط</span>
+      </div>
+      <div class="why">
+        <span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+        <b>متابعة حالة الطلب</b>
+        <span>من التحضير حتى وصوله إليك</span>
+      </div>
+    </div>
+    <p class="why-note">التطبيق مجاني ولا يحتاج إلى اشتراك — والطلب من الموقع يبقى متاحاً دائماً.</p>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section class="block" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>شوف التطبيق من جوّا</h2>
+      <p>تصفّح، ابحث، واطلب — تجربة بسيطة وسريعة بالعربي كلّياً.</p>
+    </div>
+    <div class="shots">
+      <div class="shot-item">
+        <div class="phone"><div class="scr"><span class="notch"></span><img src="assets/app-products.jpg" alt="تصفّح المنتجات" width="540" height="1200" loading="lazy" /></div></div>
+        <div class="shot-cap">تصفّح آلاف المنتجات</div>
+      </div>
+      <div class="shot-item">
+        <div class="phone mid"><div class="scr"><span class="notch"></span><img src="assets/app-home.jpg" alt="الرئيسية والعروض" width="540" height="1200" loading="lazy" /></div></div>
+        <div class="shot-cap">عروض وخصومات يومية</div>
+      </div>
+      <div class="shot-item">
+        <div class="phone"><div class="scr"><span class="notch"></span><img src="assets/app-cart.jpg" alt="السلة وإتمام الطلب" width="540" height="1200" loading="lazy" /></div></div>
+        <div class="shot-cap">سلّة سهلة وطلب بضغطة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="block" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>نزّل التطبيق</h2>
+      <p>اختر جهازك واتبع الخطوات — ما بتاخد دقيقة.</p>
+    </div>
+    <div class="dl-grid">
+
+      <!-- Android APK -->
+      <div class="dl-card" id="android">
+        <div class="ic" style="background:var(--g-soft)">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="var(--g)"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.86 3.23a11.5 11.5 0 0 0-9.76 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        </div>
+        <h3>أندرويد</h3>
+        <div class="plat">تحميل مباشر (APK) — الأسرع</div>
+        <div class="reinstall" role="note">
+          <span class="ri">⚠️</span>
+          <span>عندك التطبيق من قبل؟ ثبّت الجديدة فوقه مباشرة — حسابك وسلتك بيضلّوا</span>
+        </div>
+        <ol class="steps">
+          <li><span class="n">1</span> عندك نسخة قديمة من متجري؟ ثبّت الجديدة فوقها مباشرة. إذا رفض التثبيت، احذف القديمة أولاً (اضغط مطوّلاً على أيقونة التطبيق ← إلغاء التثبيت).</li>
+          <li><span class="n">2</span> اضغط زر التحميل تحت — بينزل ملف التطبيق.</li>
+          <li><span class="n">3</span> افتح الملف. إذا ظهر تنبيه "مصادر غير معروفة" — اسمح لمرة واحدة.</li>
+          <li><span class="n">4</span> ثبّت وافتح التطبيق، سجّل دخولك برقمك واطلب 🎉</li>
+        </ol>
+        <a class="btn btn-primary" href="assets/MyStore.apk" download>⬇️ تحميل الآن (نسخة 1.5.21)</a>
+      </div>
+
+      <!-- iPhone — App Store (id6762464365، منشور ومتاح بكل الدول) -->
+      <div class="dl-card" id="iphone">
+        <div class="ic" style="background:#eef1f5">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--ink)"><path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.6 2.1-1.5 2.7-.4 6.6 1.1 8.8.7 1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.2-.9-2.2-3.5zM14.3 5.8c.6-.7 1-1.7.9-2.8-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.1z"/></svg>
+        </div>
+        <h3>آيفون</h3>
+        <div class="plat">من App Store</div>
+        <ol class="steps">
+          <li><span class="n">1</span> اضغط الزر تحت — بيفتح صفحة التطبيق على App Store.</li>
+          <li><span class="n">2</span> اضغط «احصل على» (Get) ونزّله.</li>
+          <li><span class="n">3</span> افتح التطبيق، سجّل دخولك برقمك واطلب 🎉</li>
+        </ol>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6762464365" rel="noopener">تحميل من App Store</a>
+        <div class="note">ما بدك تثبّت شي؟ <a href="/">اطلب من الموقع</a> مباشرة من المتصفح.</div>
+      </div>
+
+      <!-- Google Play -->
+      <div class="dl-card" id="googleplay">
+        <div class="ic" style="background:var(--g-soft)">
+          <svg width="28" height="28" viewBox="0 0 24 24"><path fill="#22c55e" d="M3.6 2.3 13 12 3.6 21.7a1 1 0 0 1-.6-.9V3.2c0-.4.2-.7.6-.9z"/><path fill="#16a34a" d="M16.8 8.6 13 12l3.8 3.4 3-1.7c.9-.5.9-1.9 0-2.4l-3-1.7z"/><path fill="#15803d" d="M3.6 2.3c.2-.1.5-.1.8 0L17 9.4 14 12 3.6 2.3z"/><path fill="#0f766e" d="M3.6 21.7 14 12l3 2.6-12.6 7.2c-.3.1-.6.1-.8-.1z"/></svg>
+        </div>
+        <h3>غوغل بلاي <span class="badge-soon">قريباً</span></h3>
+        <div class="plat">Google Play Store</div>
+        <ol class="steps">
+          <li><span class="n">1</span> رح يصير التطبيق متوفّر على متجر غوغل بلاي قريباً.</li>
+          <li><span class="n">2</span> لحدّ وقتها، حمّل نسخة الأندرويد المباشرة (APK).</li>
+          <li><span class="n">3</span> نفس التطبيق ونفس البيانات تماماً 👌</li>
+        </ol>
+        <a class="btn btn-ghost" href="#android">حمّل نسخة APK بدلاً منها</a>
+        <div class="note">منخبّرك أول ما ينزل على غوغل بلاي.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="block" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>تابعنا وابقَ عالخبر</h2>
+      <p>آخر العروض والمنتجات الجديدة أول بأول — وأي استفسار نحنا موجودين.</p>
+    </div>
+    <div class="socials">
+      <a class="soc" href="https://instagram.com/mysyrianstore" target="_blank" rel="noopener">
+        <span class="si ig"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-.9 0-1.4.2-1.7.3-.4.2-.7.4-1 .7-.3.3-.5.6-.7 1-.1.3-.3.8-.3 1.7-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 .9.2 1.4.3 1.7.2.4.4.7.7 1 .3.3.6.5 1 .7.3.1.8.3 1.7.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c.9 0 1.4-.2 1.7-.3.4-.2.7-.4 1-.7.3-.3.5-.6.7-1 .1-.3.3-.8.3-1.7.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-.9-.2-1.4-.3-1.7-.2-.4-.4-.7-.7-1-.3-.3-.6-.5-1-.7-.3-.1-.8-.3-1.7-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></span>
+        <span><b>إنستغرام</b><span class="sub">@mysyrianstore</span></span>
+      </a>
+      <a class="soc" href="https://facebook.com/mysyrianstore" target="_blank" rel="noopener">
+        <span class="si fbb"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></span>
+        <span><b>فيسبوك</b><span class="sub">MySyrianStore</span></span>
+      </a>
+      <a class="soc" href="https://wa.me/963983920334" target="_blank" rel="noopener">
+        <span class="si wab"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.7-.3-1.4-.6-2-1.2-.5-.5-.9-1-1.2-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.7.7-.9 1.6-.6 2.6.3 1 .9 2 1.9 2.9 1.3 1.3 2.7 2 4.3 2.2.5.1.9 0 1.3-.3.4-.3.7-.7.8-1.1.1-.3.1-.6 0-.7 0-.1-.2-.2-.4-.3z"/></svg></span>
+        <span><b>واتساب</b><span class="sub">اطلب أو استفسر</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="block">
+  <div class="wrap">
+    <div class="cta">
+      <h2>جاهز تبلّش؟</h2>
+      <p>حمّل متجري هلق وخلّي التسوق أسهل — من موبايلك مباشرة.</p>
+      <a class="btn" href="#download">حمّل التطبيق مجاناً</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">متجري — MySyrianStore</div>
+    تسوّق أونلاين • توصيل مجاني • أسعار واضحة<br>
+    <a href="/privacy" style="text-decoration:underline">سياسة الخصوصية</a> • <a href="/delete-account" style="text-decoration:underline">حذف الحساب</a><br>
+    <span style="opacity:.8">© <span id="yr">2026</span> جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+
+</body>
+</html>

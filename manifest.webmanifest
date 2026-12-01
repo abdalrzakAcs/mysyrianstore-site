@@ -1,0 +1,19 @@
+{
+  "name": "متجري — التسوق أونلاين",
+  "short_name": "متجري",
+  "description": "اطلب مقاضيك أونلاين في اللاذقية وتوصلك لعندك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#059669",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
