@@ -3,6 +3,8 @@
   <head>
     <script>/* GitHub Pages: أي مسار مو ملف بيوصل لهون (بدل قاعدة Netlify /* /index.html 200). روابط اللوحة الداخلية بترجع لأول اللوحة */if(location.pathname.indexOf("/admin/")===0){location.replace("/admin/")}</script>
     <meta charset="UTF-8" />
+    <!-- GitHub Pages ما بيبعت رؤوس: نفس سياسة _headers تبع Netlify (بلا frame-ancestors لأنو ما بيشتغل بـ meta) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://kkgeoydzjukohkooxddd.supabase.co; img-src 'self' data: https:; font-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#059669" />
     <meta name="description" content="متجري — اطلب مقاضيك أونلاين في اللاذقية وتوصلك لباب البيت، والتوصيل مجاني. أسعار واضحة وعروض يومية." />
