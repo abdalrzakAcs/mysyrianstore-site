@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <!-- GitHub Pages ما بيبعت رؤوس: نفس سياسة _headers تبع Netlify (بلا frame-ancestors لأنو ما بيشتغل بـ meta) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7yQL8sO72uhXekdhhJUCR2wgBHGpJRDh1/iQyhlmaKI='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://kkgeoydzjukohkooxddd.supabase.co; img-src 'self' data: https:; font-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8/jcZlJb2fo/U/90FF1uNew5nRi/Pni+D9eAQVLyhDY='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://kkgeoydzjukohkooxddd.supabase.co; img-src 'self' data: https:; font-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#059669" />
     <meta name="description" content="متجري — اطلب مقاضيك أونلاين في اللاذقية وتوصلك لباب البيت، والتوصيل مجاني. أسعار واضحة وعروض يومية." />
@@ -25,16 +25,13 @@
     <meta name="twitter:description" content="اطلب مقاضيك أونلاين وتوصلك لباب البيت 🛵 التوصيل مجاني." />
     <meta name="twitter:image" content="https://www.mysyrianstore.com/og-image.jpg" />
 
-    <link rel="icon" type="image/png" href="/logo-192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- اتصال مبكر بالسيرفر (يوفّر ~ثانية على النت الضعيف) -->
     <link rel="preconnect" href="https://kkgeoydzjukohkooxddd.supabase.co" crossorigin />
-
-    <!-- الخط العربي محلي — تحميل مسبق -->
-    <link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
-
+    <!-- الخط ما بينحمّل مسبقاً: على النت البطيء كان يزاحم ملف المتجر (font-display: swap بيكفي) -->
     <title>متجري — التسوق أونلاين في اللاذقية</title>
 
     <!-- شاشة بداية فورية (تظهر قبل تحميل الجافاسكربت — مهمة للنت الضعيف) -->
@@ -193,14 +190,14 @@
           }
           if (kind === "slow") {
             state = "slow";
-            m.innerHTML = "<p>النت بطيء شوي… لحظات وبيفتح المتجر</p>";
+            m.innerHTML = "<p>النت بطيء… عم نحمّل المتجر</p><small>خلّي الصفحة مفتوحة. أول فتحة بس بتطوّل، وبعدها بيفتح أسرع</small>";
             return;
           }
           state = "fail";
           m.innerHTML =
             (kind === "err"
               ? "<p>ما قدرنا نحمّل المتجر</p><small>تأكد من النت وجرّب مرة تانية</small>"
-              : "<p>المتجر عم ياخد وقت أكتر من العادي</p><small>إذا ضل هيك، تأكد من النت أو جرّب شبكة تانية</small>") +
+              : "<p>المتجر لسا عم يتحمّل</p><small>النت بطيء كتير. فيك تستنى، أو تجرّب مرة تانية أو شبكة تانية</small>") +
             '<button type="button" id="boot-retry">جرّب مرة تانية</button>';
           document.getElementById("boot-retry").onclick = retry;
         }
@@ -227,13 +224,13 @@
             return;
           }
           var s = Date.now() - t0;
-          if (s >= 25000) {
+          if (s >= 45000) {
             show("late");
             clearInterval(iv);
           } else if (s >= 10000) show("slow");
         }, 1000);
       })();</script>
-    <script type="module" crossorigin src="/assets/index-LjBfhRo5.js"></script>
+    <script type="module" crossorigin fetchpriority="high" src="/assets/index-LjBfhRo5.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-bj0C10-J.css">
   </head>
   <body>
