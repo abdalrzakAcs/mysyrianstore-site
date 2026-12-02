@@ -1,0 +1,1 @@
+import{j as c}from"./vendor-GSL_Bu-Y.js";import{c as a}from"./index-C7QyzC3s.js";const n={default:"chip",ok:"chip chip-ok",err:"chip chip-err",info:"chip chip-info",warn:"chip chip-warn",purple:"chip chip-purple"};function h({variant:p="default",className:i,...r}){return c.jsx("span",{className:a(n[p],i),...r})}export{h as B};

@@ -11,7 +11,7 @@
    (29 ت2: لوحة على www.mysyrianstore.com/admin — "/orders" كانت رح تفتح المتجر) */
 const SCOPE_URL = new URL(self.registration.scope);
 const SCOPE_PATH = SCOPE_URL.pathname; // بينتهي بـ "/"
-const ICON = new URL("logo.png", SCOPE_URL).href;
+const ICON = new URL("logo-192.png", SCOPE_URL).href;
 function inScope(url) {
   try {
     const u = new URL(url, SCOPE_URL);
