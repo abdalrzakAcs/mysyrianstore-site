@@ -1,0 +1,1 @@
+const i="/storage/v1/object/public/",c="/storage/v1/render/image/public/";function a(n,s=128,o=50){const t=(n??"").toString().trim();if(!t)return"";const e=t.split("#")[0].split("?")[0];if(!e.includes(i))return t;const r=Math.max(16,Math.round(s));return`${e.replace(i,c)}?width=${r}&height=${r}&resize=cover&quality=${o}`}export{a as s};
